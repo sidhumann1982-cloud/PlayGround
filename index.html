@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#080b10" />
+  <title>APEX//NIGHT — Street Racing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="game"></div>
+  <div class="vignette"></div>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">A</span><span>APEX<span class="brand-slash">//</span>NIGHT</span></div>
+    <div class="top-center"><span class="live-dot"></span><span id="header-mode">STREET SERIES</span><span class="top-divider">/</span><span id="header-track">NEON HARBOR</span></div>
+    <button id="sound-toggle" class="icon-button" aria-label="Toggle sound">♫ <span>SOUND</span></button>
+  </header>
+
+  <main id="menu" class="menu-screen">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="eyebrow-line"></span> AFTER DARK, THE CITY IS YOURS</div>
+      <h1>OWN THE<br><span>NIGHT.</span></h1>
+      <p class="intro">No rules. No limits. Just you, the street, and whoever's brave enough to keep up.</p>
+      <div class="event-strip"><span class="event-icon">✦</span><div><small>TONIGHT'S EVENT</small><strong id="event-title">HARBOR RUN</strong></div><span class="event-meta">SPRINT · 3.2 MI</span></div>
+      <div class="menu-actions"><button id="race-btn" class="primary-btn"><span>START RACE</span><b>↗</b></button><button id="garage-btn" class="secondary-btn">GARAGE <span>↗</span></button></div>
+      <div class="menu-foot"><span><i>WASD</i> TO DRIVE</span><span><i>SHIFT</i> NITRO</span><span><i>C</i> FREE CAM</span></div>
+    </div>
+    <div class="setup-panel">
+      <div class="panel-heading"><span>RACE SETUP</span><span class="panel-index">01 / 03</span></div>
+      <label class="field-label">SELECT YOUR RIDE</label>
+      <div class="car-card">
+        <div class="car-card-image"><div class="car-glow"></div><div class="car-silhouette">◆</div><span class="car-number" id="car-number">01</span><span class="car-count" id="car-count">01 — 05</span></div>
+        <div class="car-card-info"><div><span class="car-make" id="car-make">CHEVROLET</span><span class="car-name" id="car-name">CORVETTE C8</span></div><div class="car-nav"><button id="prev-car" class="arrow-btn">←</button><button id="next-car" class="arrow-btn">→</button></div></div>
+        <div class="car-stats"><div><span>POWER</span><div class="stat-track"><i id="power-bar"></i></div></div><strong id="power-val">8.8</strong><div><span>HANDLING</span><div class="stat-track"><i id="handling-bar"></i></div></div><strong id="handling-val">8.2</strong></div>
+      </div>
+      <div class="setup-row"><label for="track-select">LOCATION</label><select id="track-select"><option value="harbor">NEON HARBOR</option><option value="canyon">REDLINE CANYON</option><option value="downtown">MIDNIGHT DISTRICT</option></select></div>
+      <div class="setup-row"><label for="race-select">RACE TYPE</label><select id="race-select"><option value="sprint">SPRINT RACE</option><option value="circuit">CIRCUIT · 3 LAPS</option><option value="elimination">ELIMINATION</option></select></div>
+      <div class="setup-row"><label for="difficulty-select">DIFFICULTY</label><select id="difficulty-select"><option value="rookie">ROOKIE</option><option value="street" selected>STREET</option><option value="pro">PRO</option></select></div>
+      <div class="panel-bottom"><span>HEAT LEVEL <b>0</b></span><span>POLICE RESPONSE <b>ACTIVE</b></span></div>
+    </div>
+  </main>
+
+  <div id="garage" class="garage-screen hidden">
+    <div class="garage-top"><button id="back-menu" class="back-button">← BACK</button><div class="garage-title">THE <span>GARAGE</span></div><div class="credits">CREDITS <b>24,850</b></div></div>
+    <div class="garage-content"><div class="garage-copy"><div class="eyebrow"><span class="eyebrow-line"></span> YOUR COLLECTION</div><h2 id="garage-car-name">CORVETTE<br><span>C8 STINGRAY</span></h2><p id="garage-description">Mid-engine precision. American muscle with a point to prove.</p><div class="garage-specs"><div><small>TOP SPEED</small><strong id="spec-speed">194 <i>MPH</i></strong></div><div><small>0—60 MPH</small><strong id="spec-accel">2.9 <i>SEC</i></strong></div><div><small>DRIVE</small><strong id="spec-drive">RWD</strong></div></div><div class="garage-nav"><button id="garage-prev" class="arrow-btn">←</button><span id="garage-index">01 / 05</span><button id="garage-next" class="arrow-btn">→</button></div></div><div class="upgrade-panel"><div class="panel-heading"><span>PERFORMANCE UPGRADES</span><span class="panel-index">TIER 01</span></div><div class="upgrade-row"><div class="upgrade-icon">◈</div><div><strong>ENGINE TUNING</strong><small>+12 HP · STAGE 1 / 3</small></div><button data-upgrade="engine">UPGRADE <b>2,400</b></button></div><div class="upgrade-row"><div class="upgrade-icon">◉</div><div><strong>RACE SUSPENSION</strong><small>+8 HANDLING · STAGE 0 / 3</small></div><button data-upgrade="suspension">UPGRADE <b>1,800</b></button></div><div class="upgrade-row"><div class="upgrade-icon">◇</div><div><strong>NITROUS SYSTEM</strong><small>+20% CAPACITY · STAGE 1 / 3</small></div><button data-upgrade="nitrous">UPGRADE <b>2,100</b></button></div><div id="upgrade-toast" class="upgrade-toast">UPGRADE INSTALLED</div><button id="garage-race" class="primary-btn garage-race"><span>TAKE IT TO THE STREETS</span><b>↗</b></button></div></div>
+  </div>
+
+  <section id="race-hud" class="race-hud hidden" aria-live="polite">
+    <div class="race-top-left"><div class="race-brand">APEX<span>//</span>NIGHT</div><div class="race-event"><b id="hud-event">HARBOR RUN</b><span id="hud-location">NEON HARBOR · SPRINT</span></div></div>
+    <div class="race-top-center"><div id="countdown" class="countdown">3</div><div class="position"><strong id="position">1<small>ST</small></strong><span>POSITION</span></div><div class="lap-box"><span>LAP</span><strong id="lap">01<span> / 01</span></strong></div><div class="timer-box"><span>TIME</span><strong id="timer">00:00.00</strong></div></div>
+    <div class="race-top-right"><div class="heat-label">HEAT LEVEL <b id="heat-level">01</b></div><div id="heat-stars" class="heat-stars">★☆☆☆☆</div><div class="cop-status"><i></i><span id="cop-status">PATROLS NEARBY</span></div></div>
+    <div class="minimap-wrap"><div class="minimap-title">ROUTE <span>LIVE</span></div><canvas id="minimap" width="190" height="130"></canvas></div>
+    <div class="bottom-left-hud"><div class="speedometer"><svg viewBox="0 0 190 190" class="speed-svg"><circle class="speed-track" cx="95" cy="95" r="78"/><circle id="speed-arc" class="speed-arc" cx="95" cy="95" r="78"/><text x="95" y="90" class="speed-number" id="speed-number">000</text><text x="95" y="112" class="speed-unit">MPH</text><text x="95" y="144" class="speed-label">SPEED</text></svg><div class="speed-needle"></div></div><div class="condition-stack"><div class="condition-card"><div class="condition-heading"><span>VEHICLE INTEGRITY</span><b id="health-value">100%</b></div><div class="condition-bar"><i id="health-bar"></i></div><div class="condition-sub">BODY / ENGINE / TIRES</div></div><div class="condition-card nitro-card"><div class="condition-heading"><span>NITROUS</span><b id="nitro-value">100%</b></div><div class="condition-bar nitro-bar"><i id="nitro-bar"></i></div><div class="condition-sub">HOLD <kbd>SHIFT</kbd> / <kbd>SPACE</kbd></div></div></div></div>
+    <div class="race-bottom-center"><div class="speed-warning" id="speed-warning"></div><button id="freecam-btn" class="freecam-btn"><span>◉</span> FREE CAM <kbd>C</kbd></button><button id="pause-btn" class="pause-btn">Ⅱ</button></div>
+    <div class="controls-hint"><span>W A S D <i>DRIVE</i></span><span>R <i>RESET</i></span></div>
+    <div id="joystick" class="joystick"><div class="joy-ring"><div class="joy-stick"></div></div><span>STEER</span></div>
+    <button id="touch-nitro" class="touch-nitro"><span>BOOST</span><b>N₂O</b></button>
+  </section>
+
+  <div id="pause-screen" class="overlay-screen hidden"><div class="overlay-card"><div class="eyebrow"><span class="eyebrow-line"></span> RACE PAUSED</div><h2>CATCH<br><span>YOUR BREATH.</span></h2><button id="resume-btn" class="primary-btn"><span>BACK TO RACE</span><b>↗</b></button><button id="quit-btn" class="text-button">QUIT TO MAIN MENU</button></div></div>
+  <div id="finish-screen" class="overlay-screen hidden"><div class="overlay-card finish-card"><div class="eyebrow"><span class="eyebrow-line"></span> RACE COMPLETE</div><h2 id="finish-title">NIGHT<br><span>CONQUERED.</span></h2><div class="finish-stats"><div><small>FINISH TIME</small><b id="finish-time">00:00.00</b></div><div><small>POSITION</small><b id="finish-position">1ST</b></div><div><small>REWARD</small><b>+ 1,250 <i>CR</i></b></div></div><button id="race-again" class="primary-btn"><span>RACE AGAIN</span><b>↗</b></button><button id="finish-menu" class="text-button">BACK TO GARAGE</button></div></div>
+  <div id="toast" class="toast"></div>
+  <script type="module" src="./src/game.js"></script>
+</body>
+</html>

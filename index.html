@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#080d14" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23080d14'/%3E%3Cpath d='M12 47V17h8l12 18 12-18h8v30h-9V31L32 45 21 31v16z' fill='%2371e0dc'/%3E%3C/svg%3E" />
+  <title>Midnight Pursuit — Interceptor Run</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <div id="viewport"></div>
+    <div class="vignette"></div>
+    <div class="scanlines"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Midnight Pursuit"><span class="brand-mark">MP</span><span>MIDNIGHT <b>PURSUIT</b></span></a>
+      <div class="mission"><span class="live-dot"></span><span id="mission-label">INTERCEPTOR RUN</span><i>•</i><span id="mission-state">PURSUIT ACTIVE</span></div>
+      <button class="icon-button" id="sound-toggle" aria-label="Toggle sound">♫ <span>SOUND</span></button>
+    </header>
+    <section class="hud" id="hud" aria-live="polite">
+      <div class="race-info"><div class="eyebrow">NIGHT RUN <span> / </span> PACIFIC COAST HWY</div><div class="timer" id="timer">00:00.0</div><div class="chase-status"><span class="status-pip"></span><span id="chase-text">POLICE PURSUIT</span><span class="stars">✦ ✦ ✦</span></div></div>
+      <div class="objective"><div class="objective-icon">⌁</div><div><small>OBJECTIVE</small><strong id="objective-text">SURVIVE THE PURSUIT</strong></div><div class="objective-time" id="objective-time">01:30</div></div>
+      <div class="warning" id="warning"><span>!</span> <b>CRITICAL DAMAGE</b></div>
+    </section>
+    <div class="bottom-hud" id="bottom-hud">
+      <div class="vehicle-info"><span class="vehicle-tag">C8 · 2024</span><strong>CORVETTE <em>STINGRAY</em></strong><span class="vehicle-sub">MID-ENGINE · RWD</span></div>
+      <div class="gauge-cluster">
+        <div class="health-panel"><div class="panel-heading"><span>CORE HEALTH</span><span id="health-number">100<span class="unit">%</span></span></div><div class="health-track"><div class="health-fill" id="health-fill"></div><div class="health-ticks"></div></div><div class="health-foot"><span id="health-status">SYSTEMS NOMINAL</span><span class="armor-icon">⬡ <i>ARMOR</i></span></div></div>
+        <div class="speed-panel"><div class="speed-reading"><span id="speed">000</span><small>MPH</small></div><div class="speed-bottom"><span id="gear">D&nbsp; 1</span><span class="rpm"><i id="rpm-fill"></i></span></div></div>
+      </div>
+      <div class="control-hint"><span class="keycap">A</span><span class="keycap">D</span><span>STEER</span><span class="keycap space">SPACE</span><span>BOOST</span></div>
+    </div>
+    <div id="toast" class="toast"></div>
+    <div id="start-screen" class="screen visible">
+      <div class="screen-copy"><div class="pretitle"><span></span> COASTLINE DIVISION · 02:17 AM</div><h1>THE NIGHT<br><span>IS YOURS.</span></h1><p>One Corvette. A wall of blue lights. Make it to the county line before they turn your car into scrap.</p><div class="briefing"><div><span class="brief-icon">◈</span><small>YOUR CAR</small><b>C8 CORVETTE</b></div><div><span class="brief-icon red">⌁</span><small>THREAT LEVEL</small><b>EXTREME</b></div><div><span class="brief-icon">◷</span><small>RUN TIME</small><b>90 SECONDS</b></div></div><button id="start-button" class="start-button"><span>START THE RUN</span><b>↗</b></button><div class="start-controls"><span>← → STEER</span><i>·</i><span>SPACE NITRO</span><i>·</i><span>TOUCH FRIENDLY</span></div></div>
+      <div class="screen-art"><div class="art-ring ring-one"></div><div class="art-ring ring-two"></div><div class="art-label label-top">C8 / STINGRAY <span>—</span> 001</div><div class="art-label label-bottom">6.2L V8 <span>495 HP</span></div><div class="art-cross">+</div><div class="art-index">01 <span>/</span> 03</div></div>
+    </div>
+    <div id="end-screen" class="screen"><div class="end-card"><div class="pretitle"><span></span> RUN COMPLETE</div><h2 id="end-title">YOU GOT AWAY.</h2><p id="end-copy">The coast is clear. For now.</p><div class="result-grid"><div><small>TIME SURVIVED</small><b id="result-time">00:00</b></div><div><small>TOP SPEED</small><b id="result-speed">000 <i>MPH</i></b></div><div><small>CAR CONDITION</small><b id="result-health">100%</b></div></div><button id="restart-button" class="start-button"><span>RUN IT BACK</span><b>↻</b></button></div></div>
+    <div class="mobile-controls" id="mobile-controls"><button data-control="left" aria-label="Steer left">‹</button><button data-control="boost" aria-label="Boost">N₂O</button><button data-control="right" aria-label="Steer right">›</button></div>
+    <div class="damage-flash" id="damage-flash"></div>
+    <div class="toast-center" id="event-toast"></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>

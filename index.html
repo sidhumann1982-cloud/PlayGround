@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>ARKHAM NIGHT // Protocol</title>
+<style>
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#071016;font-family:Arial,sans-serif;color:#dce9e9}canvas{display:block}.hud{position:fixed;inset:0;pointer-events:none}.top{position:absolute;left:24px;right:24px;top:18px;display:flex;justify-content:space-between;align-items:flex-start}.mission{border-left:3px solid #a4b6b4;padding:8px 12px;background:linear-gradient(90deg,rgba(5,12,15,.82),transparent);font-size:12px;letter-spacing:2px;text-transform:uppercase}.mission b{display:block;color:#d6e3df;font-size:14px;margin-top:4px}.meter{width:188px}.meter label{display:flex;justify-content:space-between;font-size:10px;letter-spacing:2px;margin-bottom:5px}.bar{height:7px;background:#182326;border:1px solid #455454}.bar i{display:block;height:100%;width:100%;background:#aebdb8;box-shadow:0 0 10px #d1e2dc}.cross{position:absolute;left:50%;top:50%;width:16px;height:16px;transform:translate(-50%,-50%);opacity:.8}.cross:before,.cross:after{content:"";position:absolute;background:#b4c8c5}.cross:before{width:16px;height:1px;top:7px}.cross:after{height:16px;width:1px;left:7px}.bottom{position:absolute;bottom:24px;left:24px;display:flex;align-items:flex-end;gap:15px}.bat{width:62px;height:62px;border:2px solid #687877;border-radius:50%;display:grid;place-items:center;transform:rotate(45deg);background:rgba(4,10,12,.75)}.bat span{font-size:27px;transform:rotate(-45deg)}.combo{font-size:11px;letter-spacing:2px}.combo b{display:block;font-size:28px;color:#e8f3ef}.prompt{position:absolute;bottom:32px;right:28px;border:1px solid #687977;padding:9px 12px;background:rgba(5,12,14,.72);font-size:11px;letter-spacing:2px}.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(18,35,38,.5),rgba(3,8,10,.94));transition:.5s}.overlay.hidden{opacity:0;pointer-events:none}.card{text-align:center;max-width:580px;padding:40px}.card h1{font-weight:300;letter-spacing:12px;font-size:38px;margin:0 0 10px}.card h1 em{color:#94aaa5;font-style:normal}.card p{letter-spacing:4px;font-size:11px;color:#9fb0ad}.card button{pointer-events:auto;margin-top:28px;border:1px solid #91a39f;background:rgba(20,35,36,.8);color:#edf4f2;padding:13px 28px;letter-spacing:3px;font-size:11px;cursor:pointer}.controls{position:fixed;right:18px;bottom:20px;display:none}.controls button{pointer-events:auto;width:58px;height:58px;border-radius:50%;border:1px solid #728785;background:rgba(10,20,21,.7);color:#dce7e4;font-size:19px}.dpad{position:absolute;right:82px;bottom:0;width:150px;height:150px}.dpad button{position:absolute}.dpad .u{left:46px;top:0}.dpad .d{left:46px;bottom:0}.dpad .l{left:-16px;top:46px}.dpad .r{left:108px;top:46px}@media(max-width:800px),(pointer:coarse){.controls{display:block}.top{left:12px;right:12px}.mission{font-size:9px}.meter{width:130px}.bottom{left:12px;bottom:12px}.bat{width:48px;height:48px}.prompt{bottom:16px}.card h1{font-size:25px;letter-spacing:7px}}
+</style></head>
+<body><canvas id="c"></canvas><div class="hud"><div class="top"><div class="mission">PRIMARY OBJECTIVE<b>Secure the holding wing</b></div><div class="meter"><label><span>VITALITY</span><span id="pct">100%</span></label><div class="bar"><i id="health"></i></div></div></div><div class="cross"></div><div class="bottom"><div class="bat"><span>◆</span></div><div class="combo">THREAT LEVEL<b id="score">0</b></div></div><div class="prompt" id="prompt">WASD — MOVE &nbsp; MOUSE — LOOK &nbsp; CLICK — STRIKE</div></div>
+<div class="overlay" id="start"><div class="card"><h1>ARKHAM <em>NIGHT</em></h1><p>INTENSIVE CARE // SECTOR 1</p><button id="play">ENTER THE HOLDING WING</button></div></div>
+<div class="controls"><div class="dpad"><button class="u" data-key="KeyW">▲</button><button class="d" data-key="KeyS">▼</button><button class="l" data-key="KeyA">◀</button><button class="r" data-key="KeyD">▶</button></div><button id="strike">◆</button></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const canvas=document.getElementById('c'), start=document.getElementById('start');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x071014);scene.fog=new THREE.FogExp2(0x071014,.018);
+const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.1,100);camera.position.set(0,1.65,8);
+scene.add(new THREE.HemisphereLight(0x809493,0x101719,.8));const moon=new THREE.DirectionalLight(0xb4c3c0,1.4);moon.position.set(-8,18,10);moon.castShadow=true;moon.shadow.mapSize.set(1024,1024);scene.add(moon);
+const mat=(c)=>new THREE.MeshStandardMaterial({color:c,roughness:.78,metalness:.12});
+// environment
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(70,70),mat(0x1a2525));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+function box(x,y,z,sx,sy,sz,m){let o=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),m||mat(0x263235));o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;scene.add(o);return o}
+// walls and corridor
+box(0,4,-20,42,8,.8);box(-20,4,0,.8,8,40);box(20,4,0,.8,8,40);
+box(-20,4,-20,8,8,.8);box(20,4,-20,8,8,.8);
+for(let z=-17;z<18;z+=5){box(-19.45,3,z,.35,6,.12,mat(0x9ab0ac));box(19.45,3,z,.35,6,.12,mat(0x9ab0ac));}
+// cells
+for(let z=-14;z<12;z+=6){box(-14.5,2,z,10,4,.35,mat(0x151e20));box(14.5,2,z,10,4,.35,mat(0x151e20));for(let i=-4;i<=4;i+=1.5)box(-9.8+i*.25,2,z,0.07,4,.06,mat(0x687474));for(let i=-4;i<=4;i+=1.5)box(9.8+i*.25,2,z,0.07,4,.06,mat(0x687474));}
+// props
+for(let i=0;i<18;i++){let z=-16+i*2;box(-17.5,.25,z,2,.5,.7,mat(i%3==0?0x394a49:0x1d2b2d));}
+// puddles
+for(let i=0;i<9;i++){let p=new THREE.Mesh(new THREE.CircleGeometry(1+Math.random()*2,24),new THREE.MeshStandardMaterial({color:0x090f10,roughness:.15,metalness:.5,transparent:true,opacity:.75}));p.rotation.x=-Math.PI/2;p.position.set((Math.random()-.5)*28,.012,-15+Math.random()*32);scene.add(p)}
+// hanging lights
+const lights=[];for(let z=-14;z<16;z+=7){let l=new THREE.PointLight(0xb9d2cc,1.5,13);l.position.set(0,6.5,z);scene.add(l);lights.push(l);box(0,6.7,z,2,.12,.7,mat(0x6a7775));let bulb=new THREE.Mesh(new THREE.SphereGeometry(.12,8,8),new THREE.MeshBasicMaterial({color:0xdcebe6}));bulb.position.set(0,6.55,z);scene.add(bulb)}
+// player silhouette
+const player=new THREE.Group();let cape=new THREE.Mesh(new THREE.ConeGeometry(.55,1.8,6),mat(0x11191a));cape.position.y=1.1;cape.rotation.x=-.08;player.add(cape);let head=new THREE.Mesh(new THREE.SphereGeometry(.28,12,8),mat(0x151d1f));head.position.y=2.15;player.add(head);player.visible=false;scene.add(player);
+// enemies
+const enemies=[];for(let i=0;i<5;i++){let g=new THREE.Group();let body=new THREE.Mesh(new THREE.CapsuleGeometry(.32,.9,5,8),mat(0x5a3d31));body.position.y=1.05;body.castShadow=true;g.add(body);let head=new THREE.Mesh(new THREE.SphereGeometry(.26,10,8),mat(0x8d7968));head.position.y=1.75;g.add(head);g.position.set((Math.random()-.5)*28,.02,-12-Math.random()*10);g.userData={health:3,phase:Math.random()*6};scene.add(g);enemies.push(g)}
+const keys={}, mouse={x:0,y:0};let yaw=0,pitch=0,health=100,score=0,started=false,clock=new THREE.Clock();
+addEventListener('keydown',e=>keys[e.code]=true);addEventListener('keyup',e=>keys[e.code]=false);canvas.addEventListener('click',()=>{if(started&&document.pointerLockElement!==canvas)canvas.requestPointerLock()});document.addEventListener('mousemove',e=>{if(document.pointerLockElement===canvas){yaw-=e.movementX*.002;pitch-=e.movementY*.002;pitch=Math.max(-1.2,Math.min(1.2,pitch))}});
+document.querySelectorAll('[data-key]').forEach(b=>{const k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true});b.addEventListener('pointerup',()=>keys[k]=false)});
+document.getElementById('strike').addEventListener('pointerdown',e=>{e.prevent();strike()});
+document.getElementById('play').onclick=()=>{started=true;start.classList.add('hidden');canvas.requestPointerLock?.()};
+function strike(){if(!started)return;let dir=new THREE.Vector3(Math.sin(yaw),0,-Math.cos(yaw));for(let e of enemies){if(e.userData.health>0&&e.position.distanceTo(camera.position)<2.5){let dot=e.position.clone().sub(camera.position).normalize().dot(dir);if(dot>.2){e.userData.health--;score+=100;document.getElementById('score').textContent=score;if(e.userData.health<=0)e.visible=false}}}}
+canvas.addEventListener('mousedown',e=>{if(e.button===0)strike()});
+function animate(){requestAnimationFrame(animate);let t=clock.getElapsedTime(),dt=Math.min(clock.getDelta(),.05);
+if(started){let f=(keys.KeyW?1:0)-(keys.KeyS?1:0),s=(keys.KeyD?1:0)-(keys.KeyA?1:0);let speed=dt*7;camera.position.x+=(-Math.sin(yaw)*f+Math.cos(yaw)*s)*speed;camera.position.z+=(-Math.cos(yaw)*f-Math.sin(yaw)*s)*speed;camera.position.x=Math.max(-18,Math.min(18,camera.position.x));camera.position.z=Math.max(-18,Math.min(18,camera.position.z));camera.rotation.set(pitch,yaw,0,'YXZ');player.position.set(camera.position.x,0,camera.position.z+.5);player.rotation.y=yaw;player.visible=true;
+for(let e of enemies){if(!e.visible)continue;let d=camera.position.distanceTo(e.position);if(d<12){let a=Math.atan2(camera.position.x-e.position.x,camera.position.z-e.position.z);e.rotation.y=a; if(d>2) e.position.add(new THREE.Vector3(Math.sin(a),0,Math.cos(a)).multiplyScalar(dt*.55));if(d<1.8&&t%1<.02){health=Math.max(0,health-3);document.getElementById('health').style.width=health+'%';document.getElementById('pct').textContent=health+'%'}}}}
+lights.forEach((l,i)=>l.intensity=1.35+Math.sin(t*7+i)*.12);renderer.render(scene,camera)}animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+</script></body></html>
